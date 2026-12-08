@@ -84,7 +84,7 @@ export const EXPERIENCES: CompanyExperience[] = [
         highlights: [
           'Improved desktop/mobile Core Web Vitals, accessibility, and page load speeds via Cloudinary image optimization, priority fetch, lazy loading, script optimization, and API timing improvements.',
           'Implemented website analytics, lead-tracking scripts, GA4 custom event monitoring, and technical SEO (crawler schema markup, automated sitemaps, dynamic meta tags).',
-          'Built Node.js services for automated document generation (PandaDoc, Carbone), transactional email/SMS workflows, and scheduled cron jobs for caching layers across MySQL and PostgreSQL.',
+          'Built Node.js services for automated document generation (PandaDoc, Carbone), transactional email/SMS workflows (Postmark, Twilio), and scheduled cron jobs for caching layers across MySQL and PostgreSQL.',
           'Built responsive web apps in Vue.js, Nuxt.js, and Vuetify plus cross-platform mobile features in Flutter (Android & iOS).',
         ],
       },
@@ -228,7 +228,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'ID Verification',
       'PandaDoc',
       'Carbone',
-      'Email/SMS Services',
+      'Email/SMS Services (Postmark, Twilio)',
       'Cron Jobs & Caching',
     ],
   },
