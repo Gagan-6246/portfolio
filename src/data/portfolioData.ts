@@ -37,7 +37,7 @@ export interface SkillGroup {
 export const PROFILE = {
   name: 'GAGAN K C',
   role: 'Senior Software Engineer | Full Stack Developer',
-  badge: '4+ Years of Impact',
+  badge: '4.5+ Years of Impact',
   availability: 'Open to Senior Roles | Bengaluru, IN',
   pitch:
     'Full Stack Software Engineer designing, modernizing, and scaling production web and mobile applications across multi-tenant CMS, Property Management Systems (PMS), E-Commerce, Healthcare, and Industrial IoT.',
@@ -75,6 +75,8 @@ export const EXPERIENCES: CompanyExperience[] = [
           'Led full-stack Node.js LTS runtime upgrades across legacy frontend and backend repositories.',
           'Engineered feature flags/toggles, dynamic CMS controls with synchronized frontend updates, user-level CMS audit tracking, and social blog sharing.',
           'Monitored production health and resolved bottlenecks using New Relic and Grafana in Dockerized Linux environments.',
+          'Engineered AI-readiness and self-storage automation capabilities across 400+ facility websites, including llms.txt and AI-crawler schema (GEO) alongside open API integrations supporting AI-powered leasing chat, unit recommendations, and automated tenant workflows.',
+          'Leveraged AI-assisted development workflows (GitHub Copilot, Claude) and LLM-based tooling to accelerate legacy Node.js upgrades, automated CMS/SEO metadata workflows, and code quality reviews across multi-tenant repositories.',
         ],
       },
       {
@@ -247,11 +249,23 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Cloudinary',
       'Lazy Loading & Priority Fetch',
       'ADA Compliance',
+      'llms.txt & AI Search Optimization (GEO)',
     ],
   },
   {
     category: 'DevOps, Monitoring & Tools',
     accent: 'violet',
-    skills: ['Docker', 'Git', 'GitLab', 'Linux (Ubuntu)', 'New Relic', 'Grafana', 'Jira', 'Confluence', 'Agile'],
+    skills: [
+      'Docker',
+      'Git',
+      'GitLab',
+      'Linux (Ubuntu)',
+      'New Relic',
+      'Grafana',
+      'Jira',
+      'Confluence',
+      'Agile',
+      'AI-Assisted Engineering (GitHub Copilot, Claude, LLM APIs)',
+    ],
   },
 ];

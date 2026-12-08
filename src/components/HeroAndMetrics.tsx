@@ -87,7 +87,7 @@ export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
         {/* Metric 1: 4+ Years */}
         <BentoCard className="p-5 flex flex-col justify-between" accent="violet" delay={0.08}>
           <div>
-            <div className="font-mono text-2xl font-bold tracking-tight text-zinc-100">4+ Years</div>
+            <div className="font-mono text-2xl font-bold tracking-tight text-zinc-100">4.5+ Years</div>
             <p className="mt-1 text-xs text-zinc-400">Full-Stack Experience</p>
           </div>
 
