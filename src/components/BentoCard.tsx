@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { useRef, useState, type ReactNode, type MouseEvent, type TouchEvent } from 'react';
 import { motion } from 'framer-motion';
 
 interface BentoCardProps {
@@ -39,6 +39,16 @@ export function BentoCard({
     setSpotlight((prev) => ({ ...prev, opacity: 0 }));
   };
 
+  const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
+    if (!cardRef.current || e.touches.length === 0) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setSpotlight({
+      x: e.touches[0].clientX - rect.left,
+      y: e.touches[0].clientY - rect.top,
+      opacity: 1,
+    });
+  };
+
   const glowColor =
     accent === 'cyan' ? 'rgba(6, 182, 212, 0.14)' : 'rgba(139, 92, 246, 0.15)';
 
@@ -51,6 +61,9 @@ export function BentoCard({
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={handleTouchMove}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleMouseLeave}
       onClick={onClick}
       role={asButton ? 'button' : undefined}
       tabIndex={asButton ? 0 : undefined}

@@ -15,7 +15,7 @@ export function Footer({ onOpenCommandPalette }: FooterProps) {
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="inline-flex items-center gap-2 text-xs text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
+          className="inline-flex touch-manipulation flex-wrap items-center gap-2 rounded-lg px-2 py-2 -mx-2 text-left text-xs text-zinc-400 transition-colors hover:bg-white/[0.04] hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           <Terminal className="h-3.5 w-3.5 text-cyan-400" />
           <span>Press</span>

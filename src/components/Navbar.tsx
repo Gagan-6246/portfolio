@@ -57,10 +57,10 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             type="button"
             onClick={onOpenCommandPalette}
             aria-label="Open Command Palette"
-            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:border-cyan-500/40 hover:text-zinc-200 sm:inline-flex"
+            className="inline-flex touch-manipulation items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:border-cyan-500/40 hover:text-zinc-200"
           >
             <Terminal className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Ctrl+K / ⌘K</span>
+            <span className="hidden sm:inline">Ctrl+K / ⌘K</span>
           </button>
 
           <a

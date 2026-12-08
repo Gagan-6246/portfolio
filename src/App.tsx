@@ -44,7 +44,7 @@ export function App() {
       <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar onOpenCommandPalette={() => setCommandOpen(true)} />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pt-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-8">
           <div className="space-y-4">
             {/* Top Row: Hero + 2x2 Metrics */}
             <HeroAndMetrics onHireClick={() => setContactOpen(true)} />
