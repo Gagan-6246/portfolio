@@ -1,0 +1,88 @@
+import { ArrowUpRight, Download, Terminal } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+
+interface NavbarProps {
+  onOpenCommandPalette: () => void;
+}
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export function Navbar({ onOpenCommandPalette }: NavbarProps) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#09090B]/80 backdrop-blur-xl">
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+      >
+        {/* Left: Brand + Availability */}
+        <a
+          href="#home"
+          className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 rounded-lg"
+        >
+          <span className="font-mono text-sm font-bold tracking-wider text-zinc-100 transition-colors group-hover:text-cyan-300">
+            {PROFILE.name}
+          </span>
+          <span className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span>{PROFILE.availability}</span>
+          </span>
+        </a>
+
+        {/* Center: Anchor Links */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              >
+                [{link.label}]
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Right: Resume + LinkedIn + Cmd+K */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Open Command Palette"
+            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:border-cyan-500/40 hover:text-zinc-200 sm:inline-flex"
+          >
+            <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+            <span>Ctrl+K / ⌘K</span>
+          </button>
+
+          <a
+            href={PROFILE.resumeUrl}
+            download="Gagan_KC_Resume.pdf"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900/90 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-all hover:border-cyan-400/40 hover:bg-zinc-800/90 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+          >
+            <span>Resume PDF</span>
+            <Download className="h-3.5 w-3.5 text-zinc-400" />
+          </a>
+
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 transition-all hover:border-cyan-400/60 hover:bg-cyan-500/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </nav>
+    </header>
+  );
+}

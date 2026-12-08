@@ -1,0 +1,63 @@
+import { ArrowUpRight, Cpu, HeartPulse, MapPin, Network } from 'lucide-react';
+import { BentoCard } from './BentoCard';
+import { PROJECTS, type ProjectItem } from '../data/portfolioData';
+
+interface ProjectsGridProps {
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+const ICON_MAP = {
+  network: Network,
+  cpu: Cpu,
+  heartPulse: HeartPulse,
+  mapPin: MapPin,
+};
+
+export function ProjectsGrid({ onSelectProject }: ProjectsGridProps) {
+  return (
+    <section id="projects" aria-label="Featured Systems and Projects" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {PROJECTS.map((project, index) => {
+        const Icon = ICON_MAP[project.icon];
+        const isCyan = project.accent === 'cyan';
+        return (
+          <BentoCard
+            key={project.id}
+            asButton
+            accent={project.accent}
+            delay={0.16 + index * 0.04}
+            onClick={() => onSelectProject(project)}
+            ariaLabel={`Open architecture details for ${project.title}`}
+            className="p-5 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="text-sm font-semibold text-zinc-100 transition-colors group-hover:text-white sm:text-[15px]">
+                  {project.title}
+                </h2>
+                <div
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                    isCyan
+                      ? 'border-cyan-500/25 bg-cyan-500/10 text-cyan-300 group-hover:border-cyan-400/50'
+                      : 'border-violet-500/25 bg-violet-500/10 text-violet-300 group-hover:border-violet-400/50'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                </div>
+              </div>
+
+              <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">{project.subtitle}</p>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
+              <span className="font-mono text-[11px] text-zinc-500">{project.company}</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 opacity-80 transition-all group-hover:translate-x-0.5 group-hover:opacity-100">
+                <span>Architecture</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </span>
+            </div>
+          </BentoCard>
+        );
+      })}
+    </section>
+  );
+}
