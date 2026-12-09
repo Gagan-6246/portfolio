@@ -34,6 +34,7 @@ export function CyberBackground() {
 
     let animationFrameId = 0;
     let isHidden = document.hidden;
+    let isDark = document.documentElement.classList.contains('dark');
     let width = window.innerWidth;
     let height = window.innerHeight;
     const gridSize = 64;
@@ -92,7 +93,7 @@ export function CyberBackground() {
 
     const drawStaticGrid = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.032)' : 'rgba(15, 23, 42, 0.045)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= width; x += gridSize) {
@@ -114,9 +115,9 @@ export function CyberBackground() {
       // Soft mouse radial glow on grid
       if (mouse.x > 0 && mouse.y > 0) {
         const grad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 240);
-        grad.addColorStop(0, 'rgba(6, 182, 212, 0.07)');
-        grad.addColorStop(0.5, 'rgba(139, 92, 246, 0.03)');
-        grad.addColorStop(1, 'rgba(9, 9, 11, 0)');
+        grad.addColorStop(0, isDark ? 'rgba(6, 182, 212, 0.07)' : 'rgba(6, 182, 212, 0.12)');
+        grad.addColorStop(0.5, isDark ? 'rgba(139, 92, 246, 0.03)' : 'rgba(139, 92, 246, 0.06)');
+        grad.addColorStop(1, isDark ? 'rgba(9, 9, 11, 0)' : 'rgba(248, 250, 252, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
@@ -236,10 +237,28 @@ export function CyberBackground() {
     };
 
     const handleResize = () => {
-      resize();
+      const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains('dark');
+      if (prefersReducedMotion) drawStaticGrid();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
+    resize();
       initEntities();
       if (prefersReducedMotion) drawStaticGrid();
     };
+
+    const themeObserver = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains('dark');
+      if (prefersReducedMotion) drawStaticGrid();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
 
     resize();
     initEntities();
@@ -260,6 +279,7 @@ export function CyberBackground() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('touchstart', handleTouchMove);
@@ -274,8 +294,8 @@ export function CyberBackground() {
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <canvas ref={canvasRef} className="h-full w-full" />
       {/* Ambient corner glows */}
-      <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
-      <div className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-violet-500/10 blur-[120px]" />
+      <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/15 dark:bg-cyan-500/10 blur-[120px]" />
+      <div className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-violet-500/15 dark:bg-violet-500/10 blur-[120px]" />
     </div>
   );
 }

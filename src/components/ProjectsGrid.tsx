@@ -31,26 +31,26 @@ export function ProjectsGrid({ onSelectProject }: ProjectsGridProps) {
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-sm font-semibold text-zinc-100 transition-colors group-hover:text-white sm:text-[15px]">
+                <h2 className="text-sm font-semibold text-slate-900 transition-colors group-hover:text-slate-950 sm:text-[15px] dark:text-zinc-100 dark:group-hover:text-white">
                   {project.title}
                 </h2>
                 <div
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     isCyan
-                      ? 'border-cyan-500/25 bg-cyan-500/10 text-cyan-300 group-hover:border-cyan-400/50'
-                      : 'border-violet-500/25 bg-violet-500/10 text-violet-300 group-hover:border-violet-400/50'
+                      ? 'border-cyan-600/25 bg-cyan-500/10 text-cyan-700 group-hover:border-cyan-500/50 dark:border-cyan-500/25 dark:text-cyan-300 dark:group-hover:border-cyan-400/50'
+                      : 'border-violet-600/25 bg-violet-500/10 text-violet-700 group-hover:border-violet-500/50 dark:border-violet-500/25 dark:text-violet-300 dark:group-hover:border-violet-400/50'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
 
-              <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">{project.subtitle}</p>
+              <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{project.subtitle}</p>
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
-              <span className="font-mono text-[11px] text-zinc-500">{project.company}</span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 opacity-80 transition-all group-hover:translate-x-0.5 group-hover:opacity-100">
+            <div className="mt-4 flex items-center justify-between border-t border-slate-900/[0.08] pt-3 dark:border-white/[0.06]">
+              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500">{project.company}</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-700 opacity-90 transition-all group-hover:translate-x-0.5 group-hover:opacity-100 dark:text-cyan-300 dark:opacity-80">
                 <span>Architecture</span>
                 <ArrowUpRight className="h-3 w-3" />
               </span>

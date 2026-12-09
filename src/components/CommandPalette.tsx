@@ -180,13 +180,13 @@ export function CommandPalette({
   const renderIcon = (icon: CommandAction['icon']) => {
     switch (icon) {
       case 'copy':
-        return <Copy className="h-4 w-4 text-cyan-400" />;
+        return <Copy className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />;
       case 'external':
-        return <ExternalLink className="h-4 w-4 text-violet-400" />;
+        return <ExternalLink className="h-4 w-4 text-violet-600 dark:text-violet-400" />;
       case 'download':
-        return <Download className="h-4 w-4 text-emerald-400" />;
+        return <Download className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />;
       default:
-        return <ArrowRight className="h-4 w-4 text-zinc-400" />;
+        return <ArrowRight className="h-4 w-4 text-slate-400 dark:text-zinc-400" />;
     }
   };
 
@@ -204,7 +204,7 @@ export function CommandPalette({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/40 backdrop-blur-sm dark:bg-black/75"
           />
 
           <motion.div
@@ -212,11 +212,11 @@ export function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             transition={{ duration: 0.18 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/12 bg-[#111115] shadow-2xl"
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-slate-900/12 bg-white shadow-2xl dark:border-white/12 dark:bg-[#111115]"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 border-b border-white/[0.08] px-4 py-3.5">
-              <Search className="h-4 w-4 text-cyan-400" />
+            <div className="flex items-center gap-3 border-b border-slate-900/[0.08] px-4 py-3.5 dark:border-white/[0.08]">
+              <Search className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
               <input
                 ref={inputRef}
                 type="text"
@@ -224,13 +224,13 @@ export function CommandPalette({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command or search sections..."
                 aria-label="Search commands"
-                className="w-full bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+                className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="rounded-md p-1 text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200"
+                className="rounded-md p-1 text-slate-400 hover:bg-slate-900/[0.06] hover:text-slate-800 dark:text-zinc-500 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -239,7 +239,7 @@ export function CommandPalette({
             {/* Results */}
             <div className="max-h-80 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="py-8 text-center font-mono text-xs text-zinc-500">
+                <div className="py-8 text-center font-mono text-xs text-slate-500 dark:text-zinc-500">
                   No matching commands found.
                 </div>
               ) : (
@@ -256,15 +256,15 @@ export function CommandPalette({
                           onClick={action.run}
                           className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                             isSelected
-                              ? 'bg-cyan-500/15 text-white'
-                              : 'text-zinc-300 hover:bg-white/[0.05]'
+                              ? 'bg-cyan-500/15 text-slate-950 dark:text-white'
+                              : 'text-slate-700 hover:bg-slate-900/[0.05] dark:text-zinc-300 dark:hover:bg-white/[0.05]'
                           }`}
                         >
                           <span className="flex items-center gap-3">
                             {renderIcon(action.icon)}
                             <span>{action.label}</span>
                           </span>
-                          <span className="rounded border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-400">
+                          <span className="rounded border border-slate-900/10 bg-slate-900/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400">
                             {action.hint}
                           </span>
                         </button>
@@ -276,9 +276,9 @@ export function CommandPalette({
             </div>
 
             {/* Footer hint */}
-            <div className="flex items-center justify-between border-t border-white/[0.06] bg-zinc-950/60 px-4 py-2 font-mono text-[11px] text-zinc-500">
+            <div className="flex items-center justify-between border-t border-slate-900/[0.06] bg-slate-50 px-4 py-2 font-mono text-[11px] text-slate-500 dark:border-white/[0.06] dark:bg-zinc-950/60 dark:text-zinc-500">
               <span className="flex items-center gap-1.5">
-                <Terminal className="h-3 w-3 text-cyan-400" />
+                <Terminal className="h-3 w-3 text-cyan-600 dark:text-cyan-400" />
                 Command Center
               </span>
               <span>↑↓ navigate • ↵ select • esc close</span>
