@@ -1,4 +1,4 @@
-import { ArrowUpRight, Cpu, HeartPulse, MapPin, Network } from 'lucide-react';
+import { ArrowUpRight, Bot, Cpu, HeartPulse, MapPin, Network } from 'lucide-react';
 import { BentoCard } from './BentoCard';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 
@@ -11,6 +11,7 @@ const ICON_MAP = {
   cpu: Cpu,
   heartPulse: HeartPulse,
   mapPin: MapPin,
+  bot: Bot,
 };
 
 export function ProjectsGrid({ onSelectProject }: ProjectsGridProps) {
@@ -27,7 +28,9 @@ export function ProjectsGrid({ onSelectProject }: ProjectsGridProps) {
             delay={0.16 + index * 0.04}
             onClick={() => onSelectProject(project)}
             ariaLabel={`Open architecture details for ${project.title}`}
-            className="p-5 flex flex-col justify-between"
+            className={`p-5 flex flex-col justify-between ${
+              PROJECTS.length % 2 === 1 && index === PROJECTS.length - 1 ? 'sm:col-span-2' : ''
+            }`}
           >
             <div>
               <div className="flex items-start justify-between gap-3">

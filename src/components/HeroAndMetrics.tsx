@@ -107,7 +107,7 @@ export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
         {/* Metric 1: 4.5+ Years */}
         <BentoCard className="p-5 flex flex-col justify-between" accent="violet" delay={0.08}>
           <div>
-            <div className="font-mono text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">4.5+ Years</div>
+            <div className="font-mono text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">~5 Years</div>
             <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">Full-Stack Experience</p>
           </div>
 
@@ -143,13 +143,13 @@ export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
           </div>
         </BentoCard>
 
-        {/* Metric 2: 400+ Live Sites */}
+        {/* Metric 2: 700+ Live Sites */}
         <BentoCard className="p-5 flex flex-col justify-between" accent="cyan" delay={0.12}>
           <div>
             <div className="font-mono text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
-              400+ Live Sites
+              700+ Live Sites
             </div>
-            <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">Multi-Tenant PMS/CMS Scale</p>
+            <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">1,200+ Clients • 50,000+ Customers</p>
           </div>
 
           <div className="mt-3 flex flex-wrap gap-1.5">

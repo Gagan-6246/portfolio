@@ -20,7 +20,7 @@ export interface ProjectItem {
   subtitle: string;
   summary: string;
   accent: 'cyan' | 'violet';
-  icon: 'network' | 'cpu' | 'heartPulse' | 'mapPin';
+  icon: 'network' | 'cpu' | 'heartPulse' | 'mapPin' | 'bot';
   company: string;
   metrics: string[];
   architecture: string[];
@@ -37,10 +37,10 @@ export interface SkillGroup {
 export const PROFILE = {
   name: 'GAGAN K C',
   role: 'Senior Software Engineer | Full Stack Developer',
-  badge: '4.5+ Years of Impact',
+  badge: '~5 Years of Impact',
   availability: 'Open to Senior Roles | Bengaluru, IN',
   pitch:
-    'Full Stack Software Engineer designing, modernizing, and scaling production web and mobile applications across multi-tenant CMS, Property Management Systems (PMS), E-Commerce, Healthcare, and Industrial IoT.',
+    'Full Stack Software Engineer designing, modernizing, and scaling production web and mobile applications across multi-tenant CMS, Property Management Systems (PMS), E-Commerce, Healthcare, and Industrial IoT — powering 700+ live websites for 1,200+ clients (50,000+ customers).',
   email: 'gagankc9825@gmail.com',
   phone: '+91 9800009672',
   linkedin: 'https://www.linkedin.com/in/gagan-kc/',
@@ -69,15 +69,15 @@ export const EXPERIENCES: CompanyExperience[] = [
         period: 'Feb 2025 – Present',
         accent: 'cyan',
         highlights: [
-          'Re-architected the end-to-end online rental workflow for a single multi-tenant PMS/CMS platform powering 400+ customer websites (derrels.com, stopnstorstorage.com, storelocal.com), simplifying the user journey and reducing time-to-conversion.',
+          'Re-architected the end-to-end online rental workflow for a single multi-tenant PMS/CMS platform powering 700+ live customer websites for 1,200+ clients (derrels.com, stopnstorstorage.com, storelocal.com), simplifying the user journey and streamlining conversions for 50,000+ customers.',
           'Integrated Apple Pay (with backend merchant verification) and Google Pay via Stripe, plus end-to-end customer ID verification workflows.',
           'Delivered ADA accessibility compliance and state-specific regulatory mandates (including California’s Junk Fees law).',
           'Led full-stack Node.js LTS runtime upgrades across legacy frontend and backend repositories.',
           'Engineered feature flags/toggles, dynamic CMS controls with synchronized frontend updates, user-level CMS audit tracking, and social blog sharing.',
-          'Monitored production health and resolved bottlenecks using New Relic and Grafana in Dockerized Linux environments.',
-          'Engineered AI-readiness and self-storage automation capabilities across 400+ facility websites, including llms.txt and AI-crawler schema (GEO) alongside open API integrations supporting AI-powered leasing chat, unit recommendations, and automated tenant workflows.',
+          'Built automated CI/CD deployment scripts with GitHub Actions, containerized workflows with Docker on Linux, and monitored production telemetry via New Relic and Grafana—improving deployment consistency and cutting release cycle friction by 20–40%.',
+          'Architected RAG pipelines (Chroma DB), custom MCP servers over core product APIs, and multi-agent workflows powering customer-facing AI rental chatbots and internal developer tooling across 700+ facility websites, alongside llms.txt and AI-crawler schema (GEO).',
           'Built and integrated an AI chatbot for AI-assisted rental conversion through chat, guiding prospective tenants through unit selection, pricing, and booking workflows.',
-          'Leveraged AI-assisted development workflows (GitHub Copilot, Claude) and LLM-based tooling to accelerate legacy Node.js upgrades, automated CMS/SEO metadata workflows, and code quality reviews across multi-tenant repositories.',
+          'Drove Agile sprint planning, code reviews, and system design via GitLab, Jira, and Confluence, enforcing TypeScript/JavaScript standards and leveraging AI-assisted development workflows (GitHub Copilot, Claude) to reduce production defects.',
         ],
       },
       {
@@ -85,9 +85,9 @@ export const EXPERIENCES: CompanyExperience[] = [
         period: 'Sep 2023 – Jan 2025',
         accent: 'violet',
         highlights: [
-          'Improved desktop/mobile Core Web Vitals, accessibility, and page load speeds via Cloudinary image optimization, priority fetch, lazy loading, script optimization, and API timing improvements.',
+          'Improved desktop/mobile Core Web Vitals, accessibility, and page load speeds by 40%+ via Cloudinary image optimization, priority fetch, lazy loading, script optimization, and API timing improvements.',
           'Implemented website analytics, lead-tracking scripts, GA4 custom event monitoring, and technical SEO (crawler schema markup, automated sitemaps, dynamic meta tags).',
-          'Built Node.js services for automated document generation (PandaDoc, Carbone), transactional email/SMS workflows (Postmark, Twilio), and scheduled cron jobs for caching layers across MySQL and PostgreSQL.',
+          'Built Node.js services for automated document generation (PandaDoc, Carbone), transactional email/SMS workflows (Postmark, Twilio), and optimized MySQL/PostgreSQL queries and cron cache layers, cutting query response times by 20–40%.',
           'Built responsive web apps in Vue.js, Nuxt.js, and Vuetify plus cross-platform mobile features in Flutter (Android & iOS).',
         ],
       },
@@ -141,20 +141,20 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'pms-cms',
     title: 'Multi-Tenant PMS & CMS',
-    subtitle: '400+ Sites / AI Chatbot & GEO / Stripe / Apple Pay / CWV',
+    subtitle: '700+ Sites / AI Chatbot & GEO / Stripe / Apple Pay / CWV',
     summary:
-      'Single multi-tenant Property Management & CMS platform powering 400+ live self-storage customer websites with unified checkout, AI-assisted rental conversion, compliance, and high-speed SEO/GEO delivery.',
+      'Single multi-tenant Property Management & CMS platform powering 700+ live self-storage websites for 1,200+ clients (50,000+ customers) with unified checkout, AI-assisted rental conversion, compliance, and high-speed SEO/GEO delivery.',
     accent: 'cyan',
     icon: 'network',
     company: 'Tenant Inc.',
-    metrics: ['400+ Live Sites', 'AI Chatbot & GEO', 'Apple & Google Pay', 'ADA & CA Junk Fees Compliant', '100/100 CWV'],
+    metrics: ['700+ Live Sites', '1,200+ Clients', '40%+ Faster Loads', '20–40% Faster Queries', '100/100 CWV'],
     architecture: [
-      'Re-architected the end-to-end online rental funnel across 400+ tenant-branded sites from a single multi-tenant codebase, cutting friction and reducing time-to-conversion.',
-      'Developed and integrated an AI chatbot and chat assistant across 400+ facility websites to drive online rental conversions, unit recommendations, and automated tenant workflows, alongside llms.txt and AI-crawler schema (GEO).',
+      'Re-architected the end-to-end online rental funnel across 700+ tenant-branded sites for 1,200+ clients from a single multi-tenant codebase, cutting friction and streamlining conversions for 50,000+ customers.',
+      'Developed and integrated an AI chatbot and chat assistant across 700+ facility websites to drive online rental conversions, unit recommendations, and automated tenant workflows, alongside llms.txt and AI-crawler schema (GEO).',
       'Implemented Stripe payment flows with Apple Pay (including backend merchant domain verification), Google Pay, automated customer ID verification, and ADA / California Junk Fees regulatory compliance.',
       'Built dynamic CMS feature flags, synchronized frontend config propagation, user-level CMS audit trails, social blog sharing, automated PandaDoc/Carbone document generation, and transactional email/SMS workflows (Postmark, Twilio).',
-      'Led full-stack Node.js LTS runtime upgrades across legacy frontend and backend repositories, and monitored production health using New Relic and Grafana in Dockerized Linux environments.',
-      'Optimized Core Web Vitals and Technical SEO with Cloudinary responsive transforms, priority fetch, lazy loading, GA4 custom event tracking, automated sitemaps, schema markup, and MySQL/PostgreSQL cron-cached layers.',
+      'Led full-stack Node.js LTS runtime upgrades across legacy frontend and backend repositories, built GitHub Actions CI/CD deployment scripts, and monitored production health using New Relic and Grafana in Dockerized Linux environments—cutting release cycle friction by 20–40%.',
+      'Optimized Core Web Vitals and Technical SEO with Cloudinary responsive transforms, priority fetch, lazy loading, GA4 custom event tracking, automated sitemaps, schema markup, and MySQL/PostgreSQL query/cron-cache optimization—delivering 40%+ faster page loads and 20–40% faster database queries.',
     ],
     tech: [
       'Vue.js',
@@ -163,8 +163,7 @@ export const PROJECTS: ProjectItem[] = [
       'Node.js',
       'TypeScript',
       'Stripe',
-      'AI Chatbot',
-      'llms.txt / GEO',
+      'GitHub Actions',
       'Postmark',
       'Twilio',
       'PandaDoc',
@@ -178,6 +177,24 @@ export const PROJECTS: ProjectItem[] = [
       'Grafana',
     ],
     liveUrls: LIVE_SITES,
+  },
+  {
+    id: 'ai-rental-mcp',
+    title: 'AI Rental Assistant & MCP Ecosystem',
+    subtitle: 'LLMs, RAG (Chroma DB), Custom MCP Servers, Multi-Agent Workflows',
+    summary:
+      'Production AI/LLM ecosystem featuring a RAG-backed leasing chatbot and custom MCP servers over core product APIs to automate unit recommendations, chat-driven conversions, and internal engineering workflows.',
+    accent: 'violet',
+    icon: 'bot',
+    company: 'Tenant Inc.',
+    metrics: ['RAG Pipelines', 'Custom MCP Servers', 'Multi-Agent Workflows', 'GEO (llms.txt)'],
+    architecture: [
+      'Architected Retrieval-Augmented Generation (RAG) pipelines backed by Chroma DB (Vector DB) to ground AI leasing responses in live facility inventory, unit pricing, and policies.',
+      'Built custom Model Context Protocol (MCP) servers wrapping core product APIs so LLM agents can query availability, compute quotes, and assist rental conversions safely.',
+      'Designed multi-agent workflows powering both customer-facing AI rental chatbots and internal developer tooling (automated CMS/SEO metadata workflows, legacy upgrades, and code quality reviews).',
+      'Implemented AI-readiness standards across 700+ facility websites including llms.txt and AI-crawler schema (GEO) for discoverability in AI search engines.',
+    ],
+    tech: ['LLMs', 'RAG', 'Chroma DB', 'Custom MCP Servers', 'Multi-Agent Workflows', 'Node.js', 'TypeScript', 'llms.txt / GEO'],
   },
   {
     id: 'aams-iot',
@@ -234,9 +251,22 @@ export const PROJECTS: ProjectItem[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'Frontend',
+    category: 'Languages & Frontend',
     accent: 'cyan',
-    skills: ['Vue.js', 'Nuxt.js', 'Vuetify', 'React.js', 'Redux.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind'],
+    skills: [
+      'Vue.js',
+      'Nuxt.js',
+      'Vuetify',
+      'React.js',
+      'Redux.js',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+      'Tailwind CSS',
+      'SPA Architecture',
+      'Python (Working Knowledge)',
+    ],
   },
   {
     category: 'Mobile',
@@ -250,6 +280,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Node.js',
       'Express.js',
       'RESTful APIs',
+      'Microservices',
       'Stripe (Apple Pay, Google Pay)',
       'ID Verification',
       'PandaDoc',
@@ -261,9 +292,19 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: 'Databases',
+    category: 'Databases & AI/LLM',
     accent: 'violet',
-    skills: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL', 'Schema Design & Query Optimization'],
+    skills: [
+      'MySQL',
+      'PostgreSQL',
+      'MongoDB',
+      'SQL',
+      'Schema Design & Query Optimization',
+      'Chroma DB (Vector DB)',
+      'RAG Pipelines',
+      'LLMs',
+      'Multi-Agent Workflows',
+    ],
   },
   {
     category: 'Performance, SEO & Analytics',
@@ -279,18 +320,21 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: 'DevOps, Monitoring & Tools',
+    category: 'DevOps, Monitoring & Practices',
     accent: 'violet',
     skills: [
       'Docker',
+      'GitHub Actions (CI/CD)',
       'Git',
       'GitLab',
       'Linux (Ubuntu)',
       'New Relic',
       'Grafana',
+      'System Design',
+      'Code Reviews',
       'Jira',
       'Confluence',
-      'Agile',
+      'Agile/Scrum',
       'AI-Assisted Engineering (GitHub Copilot, Claude, LLM APIs)',
     ],
   },
