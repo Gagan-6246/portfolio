@@ -96,6 +96,7 @@ export const EXPERIENCES: CompanyExperience[] = [
       'Vue.js',
       'Nuxt.js',
       'Node.js',
+      'TypeScript',
       'Flutter',
       'Stripe',
       'MySQL',
@@ -160,6 +161,7 @@ export const PROJECTS: ProjectItem[] = [
       'Nuxt.js',
       'Vuetify',
       'Node.js',
+      'TypeScript',
       'Stripe',
       'AI Chatbot',
       'llms.txt / GEO',
@@ -234,7 +236,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Frontend',
     accent: 'cyan',
-    skills: ['Vue.js', 'Nuxt.js', 'Vuetify', 'React.js', 'Redux.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind'],
+    skills: ['Vue.js', 'Nuxt.js', 'Vuetify', 'React.js', 'Redux.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind'],
   },
   {
     category: 'Mobile',
