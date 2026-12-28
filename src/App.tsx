@@ -102,16 +102,16 @@ export function App() {
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-8">
           <div className="space-y-4">
-            {/* Main 2-Column Bento Layout: Left (Candidate + Projects + Education) | Right (Metrics + Company Experience) */}
+            {/* Main 2-Column Bento Layout: Left (Candidate + Metrics + Projects + Education) | Right (Company Experience) */}
             <section id="home" aria-label="Portfolio Overview" className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
               <div className="flex flex-col gap-4 lg:col-span-6">
                 <HeroCard onHireClick={() => setContactOpen(true)} />
+                <MetricsGrid />
                 <ProjectsGrid onSelectProject={setSelectedProject} />
                 <EducationCard />
               </div>
 
               <div className="flex flex-col gap-4 lg:col-span-6">
-                <MetricsGrid />
                 <ExperienceCard />
               </div>
             </section>
