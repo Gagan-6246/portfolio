@@ -1,4 +1,5 @@
 import { Sparkles } from 'lucide-react';
+import { SkillIcon } from './SkillIcon';
 import { SKILL_GROUPS } from '../data/portfolioData';
 
 const ALL_SKILLS = SKILL_GROUPS.flatMap((group) =>
@@ -35,12 +36,7 @@ export function FloatingSkillMarquee() {
                     : 'hover:border-violet-500/50 hover:bg-violet-500/15 hover:text-violet-900 dark:hover:border-violet-400/50 dark:hover:text-violet-200'
                 }`}
               >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    skill.accent === 'cyan' ? 'bg-cyan-500 dark:bg-cyan-400' : 'bg-violet-500 dark:bg-violet-400'
-                  }`}
-                  aria-hidden="true"
-                />
+                <SkillIcon name={skill.name} className="h-3.5 w-3.5 shrink-0" />
                 <span>{skill.name}</span>
               </span>
             ))}
