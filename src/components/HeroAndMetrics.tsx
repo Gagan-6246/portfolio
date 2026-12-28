@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ExternalLink, Layers, Mail, Phone, Server, Smartphone, Code2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ExternalLink, Layers, Mail, Phone, Server, Smartphone, Code2, Terminal, Flame, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BentoCard } from './BentoCard';
 import { LIVE_SITES, PROFILE } from '../data/portfolioData';
@@ -21,10 +21,28 @@ const CORE_STACK_PILLS = [
       'text-cyan-700 border-cyan-600/25 bg-cyan-500/10 dark:text-cyan-400 dark:border-cyan-500/25',
   },
   {
+    label: 'Angular',
+    icon: Shield,
+    color:
+      'text-rose-700 border-rose-600/25 bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/25',
+  },
+  {
     label: 'Node',
     icon: Server,
     color:
       'text-lime-700 border-lime-600/25 bg-lime-500/10 dark:text-lime-400 dark:border-lime-500/25',
+  },
+  {
+    label: 'Python',
+    icon: Terminal,
+    color:
+      'text-amber-700 border-amber-600/25 bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/25',
+  },
+  {
+    label: 'Flask',
+    icon: Flame,
+    color:
+      'text-violet-700 border-violet-600/25 bg-violet-500/10 dark:text-violet-400 dark:border-violet-500/25',
   },
   {
     label: 'Flutter',
@@ -172,8 +190,8 @@ export function MetricsGrid() {
         {/* Metric 3: Core Cross-Platform Stack */}
         <BentoCard className="p-5 flex flex-col justify-between" accent="cyan" delay={0.16}>
           <div>
-            <div className="font-mono text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-zinc-100">
-              Vue • React • Node • Flutter
+            <div className="font-mono text-sm font-bold tracking-tight text-slate-900 sm:text-base dark:text-zinc-100">
+              Vue • React • Angular • Node • Python • Flutter
             </div>
             <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">Core Cross-Platform Stack</p>
           </div>
