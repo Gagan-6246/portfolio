@@ -9,7 +9,7 @@ export function ExperienceCard() {
   const current = EXPERIENCES.find((e) => e.id === activeTab) ?? EXPERIENCES[0];
 
   return (
-    <BentoCard id="experience" className="lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between" accent="cyan" delay={0.14}>
+    <BentoCard id="experience" className="lg:col-span-6 h-full p-6 sm:p-7 flex flex-col justify-between" accent="cyan" delay={0.14}>
       <div>
         {/* Tab Switcher */}
         <div

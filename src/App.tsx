@@ -6,7 +6,7 @@ import { Navbar } from './components/Navbar';
 import { HeroAndMetrics } from './components/HeroAndMetrics';
 import { ExperienceCard } from './components/ExperienceCard';
 import { ProjectsGrid } from './components/ProjectsGrid';
-import { SkillsAndEducation } from './components/SkillsAndEducation';
+import { EducationCard, SkillsSection } from './components/SkillsAndEducation';
 import { ProjectModal } from './components/ProjectModal';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactModal } from './components/ContactModal';
@@ -105,15 +105,18 @@ export function App() {
             {/* Top Row: Hero + 2x2 Metrics */}
             <HeroAndMetrics onHireClick={() => setContactOpen(true)} />
 
-            {/* Middle/Lower Bento Grid: Experience (Left 6 cols) + Projects & Stack (Right 6 cols) */}
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+            {/* Middle Bento Grid: Experience (Left 6 cols) + Projects & Education (Right 6 cols) */}
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
               <ExperienceCard />
 
-              <div className="space-y-4 lg:col-span-6">
+              <div className="flex flex-col justify-between gap-4 lg:col-span-6">
                 <ProjectsGrid onSelectProject={setSelectedProject} />
-                <SkillsAndEducation />
+                <EducationCard />
               </div>
             </div>
+
+            {/* Full-Width Categorized Technical Skills Grid (3x2 on desktop) */}
+            <SkillsSection />
 
             {/* Footer Command Bar */}
             <Footer onOpenCommandPalette={() => setCommandOpen(true)} />
