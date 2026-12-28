@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { CyberBackground } from './components/CyberBackground';
 import { Navbar } from './components/Navbar';
-import { HeroAndMetrics } from './components/HeroAndMetrics';
+import { HeroCard, MetricsGrid } from './components/HeroAndMetrics';
 import { ExperienceCard } from './components/ExperienceCard';
 import { ProjectsGrid } from './components/ProjectsGrid';
 import { EducationCard, SkillsSection } from './components/SkillsAndEducation';
@@ -102,18 +102,19 @@ export function App() {
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pt-8">
           <div className="space-y-4">
-            {/* Top Row: Hero + 2x2 Metrics */}
-            <HeroAndMetrics onHireClick={() => setContactOpen(true)} />
-
-            {/* Middle Bento Grid: Experience (Left 6 cols) + Projects & Education (Right 6 cols) */}
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
-              <ExperienceCard />
-
-              <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+            {/* Main 2-Column Bento Layout: Left (Candidate + Projects + Education) | Right (Metrics + Company Experience) */}
+            <section id="home" aria-label="Portfolio Overview" className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-stretch">
+              <div className="flex flex-col gap-4 lg:col-span-6">
+                <HeroCard onHireClick={() => setContactOpen(true)} />
                 <ProjectsGrid onSelectProject={setSelectedProject} />
                 <EducationCard />
               </div>
-            </div>
+
+              <div className="flex flex-col gap-4 lg:col-span-6">
+                <MetricsGrid />
+                <ExperienceCard />
+              </div>
+            </section>
 
             {/* Full-Width Categorized Technical Skills Grid (3x2 on desktop) */}
             <SkillsSection />

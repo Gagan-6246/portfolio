@@ -34,11 +34,9 @@ const CORE_STACK_PILLS = [
   },
 ];
 
-export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
+export function HeroCard({ onHireClick }: HeroAndMetricsProps) {
   return (
-    <section id="home" aria-label="Introduction and Key Metrics" className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      {/* Large Hero Card (Left, 6 cols on lg) */}
-      <BentoCard className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between" accent="cyan" delay={0.04}>
+    <BentoCard className="p-6 sm:p-8 flex flex-col justify-between" accent="cyan" delay={0.04}>
         <div>
           <h1 className="bg-gradient-to-r from-cyan-600 via-sky-600 to-violet-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl dark:from-cyan-300 dark:via-sky-200 dark:to-violet-300">
             {PROFILE.name}
@@ -101,9 +99,12 @@ export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
           </a>
         </div>
       </BentoCard>
+  );
+}
 
-      {/* Right 2x2 Metrics Grid (6 cols on lg) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+export function MetricsGrid() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Metric 1: 4.5+ Years */}
         <BentoCard className="p-5 flex flex-col justify-between" accent="violet" delay={0.08}>
           <div>
@@ -239,6 +240,5 @@ export function HeroAndMetrics({ onHireClick }: HeroAndMetricsProps) {
           </div>
         </BentoCard>
       </div>
-    </section>
   );
 }
